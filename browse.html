@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WoW Addons | General QoL</title>
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://danealtone.github.io/dn-w-addon-temp/browse.html">
+  <meta property="og:title" content="WoW Addons | General QoL">
+  <meta property="og:description" content="Auctionator makes the auction house easier to use. OpenMap adds a seamless world map for WoW Forever.">
+  <meta property="og:image" content="https://danealtone.github.io/dn-w-addon-temp/img/openmap_preview_anim.webp">
+  <meta property="og:image:alt" content="OpenMap world map screenshot">
+  <script id="discord:component-embed" type="application/json">
+    {
+      "component": {
+        "id": 968016177,
+        "type": 17,
+        "accent_color": 6973505,
+        "components": [
+          {
+            "id": 832508853,
+            "type": 10,
+            "content": "## General QoL"
+          },
+          {
+            "id": 522279170,
+            "type": 9,
+            "components": [
+              {
+                "id": 952935634,
+                "type": 10,
+                "content": "<:auctionator:1579035151621554177> **[Auctionator](https://www.curseforge.com/wow/addons/auctionator)**\nMakes it easier to use the auction house and track the value of items."
+              }
+            ],
+            "accessory": {
+              "id": 671147825,
+              "type": 11,
+              "media": {
+                "url": "https://media.forgecdn.net/attachments/721/368/2023-screenshot-classic-shopping-1.png"
+              },
+              "description": "Auctionator shopping interface"
+            }
+          },
+          {
+            "id": 51675231,
+            "type": 14,
+            "divider": true,
+            "spacing": 1
+          },
+          {
+            "id": 239066125,
+            "type": 9,
+            "components": [
+              {
+                "id": 245548177,
+                "type": 10,
+                "content": "<:openmap:1579035367276019763> **[OpenMap](https://www.curseforge.com/wow/addons/openmap)**\nAn open source, seamless world map addon for WoW Forever that prioritizes the original Vanilla art style. Finally zoom and pan in the world map with an open source map addon."
+              }
+            ],
+            "accessory": {
+              "id": 19730153,
+              "type": 11,
+              "media": {
+                "url": "https://danealtone.github.io/dn-w-addon-temp/img/openmap_preview_anim.webp"
+              },
+              "description": "OpenMap world map screenshot"
+            }
+          },
+          {
+            "type": 1,
+            "components": [
+              {
+                "type": 2,
+                "style": 5,
+                "label": "Browse addons →",
+                "url": "https://danealtone.github.io/dn-w-addon-temp/browse.html#browse"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  </script>
+  <style>
+    :root { color-scheme: dark; font: 1rem/1.5 system-ui, sans-serif; }
+    body { margin: 0; background: #15181c; color: #f4f4f5; }
+    main { max-width: 38rem; margin: 8vh auto; padding: 1.5rem; }
+    #browse { background: #23272d; border-left: 4px solid #6a6841; padding: 1.25rem; border-radius: .75rem; }
+    h2 { margin: 0; }
+    section { margin-top: 1rem; touch-action: pan-y pinch-zoom; }
+    h3, p { margin: 0; }
+    h3 { font-size: 1.4rem; }
+    p { margin-top: .25rem; }
+    img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: contain; margin-top: 1rem; background: #15181c; border-radius: .4rem; }
+    a { color: #9dcaff; }
+    nav { display: flex; align-items: center; justify-content: space-between; gap: .5rem; margin-top: 1rem; }
+    nav[hidden] { display: none; }
+    button { min-width: 44px; min-height: 44px; border: 1px solid #77755b; border-radius: .4rem; background: #363625; color: inherit; font: inherit; cursor: pointer; }
+    button:hover { background: #474733; }
+    button:focus-visible, a:focus-visible { outline: 2px solid #9dcaff; outline-offset: 3px; }
+    output { color: #d0d0d6; text-align: center; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>WoW Addons</h1>
+    <article id="browse" aria-labelledby="category" tabindex="0">
+      <h2 id="category">General QoL</h2>
+      <nav aria-label="Browse addons" hidden>
+        <button type="button" id="previous" aria-label="Previous addon">←</button>
+        <output aria-live="polite" aria-atomic="true"></output>
+        <button type="button" id="next" aria-label="Next addon">→</button>
+      </nav>
+      <section>
+        <div>
+          <h3><a href="https://www.curseforge.com/wow/addons/auctionator">Auctionator</a></h3>
+          <p>Makes it easier to use the auction house and track the value of items.</p>
+        </div>
+        <img src="https://media.forgecdn.net/attachments/721/368/2023-screenshot-classic-shopping-1.png" alt="Auctionator shopping interface">
+      </section>
+      <section>
+        <div>
+          <h3><a href="https://www.curseforge.com/wow/addons/openmap">OpenMap</a></h3>
+          <p>An open source, seamless world map addon for WoW Forever that prioritizes the original Vanilla art style. Finally zoom and pan in the world map with an open source map addon.</p>
+        </div>
+        <img src="img/openmap_preview_anim.webp" alt="OpenMap world map screenshot">
+      </section>
+    </article>
+  </main>
+  <script>
+    const browser = document.querySelector('#browse');
+    const cards = [...browser.querySelectorAll('section')];
+    const navigation = browser.querySelector('nav');
+    const position = navigation.querySelector('output');
+    let current = 0;
+
+    function showCard(index) {
+      cards[current].hidden = true;
+      current = (index + cards.length) % cards.length;
+      const card = cards[current];
+      card.hidden = false;
+      position.textContent = card.querySelector('h3').textContent + ' · ' + (current + 1) + ' of ' + cards.length;
+    }
+
+    for (const card of cards) card.hidden = true;
+    showCard(0);
+    navigation.hidden = false;
+
+    browser.querySelector('#previous').addEventListener('click', () => showCard(current - 1));
+    browser.querySelector('#next').addEventListener('click', () => showCard(current + 1));
+    browser.addEventListener('keydown', (event) => {
+      if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+      if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+        event.preventDefault();
+        showCard(current + (event.key === 'ArrowLeft' ? -1 : 1));
+      }
+    });
+
+    for (const card of cards) {
+      let swipeStart;
+      card.addEventListener('pointerdown', (event) => {
+        if (!event.isPrimary || event.pointerType === 'mouse') return;
+        swipeStart = { id: event.pointerId, x: event.clientX, y: event.clientY };
+      });
+      card.addEventListener('pointerup', (event) => {
+        if (swipeStart?.id !== event.pointerId) return;
+        const dx = event.clientX - swipeStart.x;
+        const dy = event.clientY - swipeStart.y;
+        swipeStart = undefined;
+        if (Math.abs(dx) >= 50 && Math.abs(dx) > Math.abs(dy)) {
+          showCard(current + (dx < 0 ? 1 : -1));
+        }
+      });
+      card.addEventListener('pointercancel', () => { swipeStart = undefined; });
+    }
+  </script>
+</body>
+</html>
